@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekend Hub &mdash; Frontend Studio</title>
+    <meta name="description"
+        content="A lightweight community hub for weekend events, RSVPs, announcements, and shared resources." />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Weekend Hub — Frontend Studio" />
+    <meta property="og:description"
+        content="Plan, RSVP, announce, and share resources for a weekend learning community." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og.png" />
+
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+                <div class="brand-text">
+                    <p class="brand-name">Weekend Hub</p>
+                    <p class="brand-sub">For Frontend Studio (and any learning crew)</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle theme">
+                    <span class="btn-icon" aria-hidden="true">🌓</span>
+                    <span class="btn-label">Theme</span>
+                </button>
+
+                <a class="btn btn-primary" href="#create" aria-label="Jump to create new event">+ New Event</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section class="hero">
+            <h1>Make weekend learning feel organized (and fun).</h1>
+            <p class="muted">
+                Post events, RSVP, share announcements and resources — all in one lightweight page.
+                Works offline after first load (thanks, LocalStorage).
+            </p>
+
+            <div class="hero-row" role="search">
+                <label class="sr-only" for="searchInput">Search events</label>
+                <input id="searchInput" class="input" type="search"
+                    placeholder="Search events (ex: React, CSS, pair review)..." />
+
+                <label class="sr-only" for="filterSelect">Filter by</label>
+                <select id="filterSelect" class="select">
+                    <option value="all">All</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="hosting">Hosted by me</option>
+                </select>
+
+                <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+            </div>
+
+            <div class="stats" aria-label="Stats">
+                <div class="stat">
+                    <p class="stat-num" id="statEvents">0</p>
+                    <p class="stat-label">Events</p>
+                </div>
+                <div class="stat">
+                    <p class="stat-num" id="statRsvps">0</p>
+                    <p class="stat-label">Total RSVPs</p>
+                </div>
+                <div class="stat">
+                    <p class="stat-num" id="statAnnouncements">0</p>
+                    <p class="stat-label">Announcements</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <!-- LEFT: Events -->
+            <section class="card" aria-labelledby="eventsTitle">
+                <header class="card-header">
+                    <h2 id="eventsTitle">Events</h2>
+                    <p class="muted">Create weekend sessions, meetups, review swaps, or co-working blocks.</p>
+                </header>
+
+                <div id="eventsList" class="list" aria-live="polite"></div>
+
+                <div class="empty" id="eventsEmpty" hidden>
+                    <p>No events yet. Be the hero. Create the first one. 🦸‍♀️</p>
+                </div>
+            </section>
+
+            <!-- RIGHT: Create + Announcements + Resources -->
+            <aside class="stack">
+                <!-- Create Event -->
+                <section class="card" id="create" aria-labelledby="createTitle">
+                    <header class="card-header">
+                        <h2 id="createTitle">Create an event</h2>
+                        <p class="muted">Saves locally in your browser (no account needed).</p>
+                    </header>
+
+                    <form id="eventForm" class="form">
+                        <div class="field">
+                            <label for="title">Title</label>
+                            <input id="title" name="title" class="input" required maxlength="60"
+                                placeholder="CSS Grid Co-Working" />
+                        </div>
+
+                        <div class="field">
+                            <label for="host">Host name</label>
+                            <input id="host" name="host" class="input" required maxlength="30" placeholder="Whitneyy" />
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="date">Date</label>
+                                <input id="date" name="date" class="input" type="date" required />
+                            </div>
+
+                            <div class="field">
+                                <label for="time">Time</label>
+                                <input id="time" name="time" class="input" type="time" required />
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="type">Type</label>
+                            <select id="type" name="type" class="select">
+                                <option value="cowork">Co-working</option>
+                                <option value="study">Study session</option>
+                                <option value="review">Code review swap</option>
+                                <option value="workshop">Mini workshop</option>
+                                <option value="hangout">Hangout</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="notes">Notes (optional)</label>
+                            <textarea id="notes" name="notes" class="textarea" rows="3" maxlength="200"
+                                placeholder="Bring your current project + one question you want answered."></textarea>
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn btn-primary" type="submit">Create event</button>
+                            <button id="seedBtn" class="btn btn-ghost" type="button" title="Adds sample content">Add
+                                sample</button>
+                        </div>
+
+                        <p class="tiny muted">
+                            Tip: Add a “Hosted by me” filter by typing your name exactly the same each time.
+                        </p>
+                    </form>
+                </section>
+
+                <!-- Announcements -->
+                <section class="card" aria-labelledby="announceTitle">
+                    <header class="card-header">
+                        <h2 id="announceTitle">Announcements</h2>
+                        <p class="muted">Quick updates for the community.</p>
+                    </header>
+
+                    <form id="announceForm" class="form compact">
+                        <div class="field">
+                            <label class="sr-only" for="announceText">Announcement</label>
+                            <input id="announceText" class="input" maxlength="120" required
+                                placeholder="Drop your GitHub link in chat for review swaps!" />
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-primary" type="submit">Post</button>
+                            <button id="clearAnnouncementsBtn" class="btn btn-ghost" type="button">Clear</button>
+                        </div>
+                    </form>
+
+                    <div id="announcementsList" class="chips" aria-live="polite"></div>
+
+                    <div class="empty" id="announcementsEmpty" hidden>
+                        <p>No announcements yet. Quiet… too quiet. 👀</p>
+                    </div>
+                </section>
+
+                <!-- Resources -->
+                <section class="card" aria-labelledby="resourcesTitle">
+                    <header class="card-header">
+                        <h2 id="resourcesTitle">Resources</h2>
+                        <p class="muted">Pin helpful links for weekend progress.</p>
+                    </header>
+
+                    <form id="resourceForm" class="form compact">
+                        <div class="field">
+                            <label class="sr-only" for="resourceLabel">Label</label>
+                            <input id="resourceLabel" class="input" maxlength="40" required
+                                placeholder="Label (ex: Grid cheatsheet)" />
+                        </div>
+                        <div class="field">
+                            <label class="sr-only" for="resourceUrl">URL</label>
+                            <input id="resourceUrl" class="input" type="url" required placeholder="https://..." />
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-primary" type="submit">Add</button>
+                            <button id="clearResourcesBtn" class="btn btn-ghost" type="button">Clear</button>
+                        </div>
+                    </form>
+
+                    <ul id="resourcesList" class="resource-list" aria-live="polite"></ul>
+
+                    <div class="empty" id="resourcesEmpty" hidden>
+                        <p>No resources pinned yet. Toss in your favorite docs link. 📌</p>
+                    </div>
+                </section>
+            </aside>
+        </section>
+
+        <footer class="footer">
+            <p class="muted">
+                Built for a weekend challenge. Data stays in your browser (LocalStorage). Export not included… yet. 😉
+            </p>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <script src="./index.js" defer></script>
+</body>
+
+</html>
